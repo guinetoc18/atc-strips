@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <title>SISTEMA DE STRIPS - SBSJ</title>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; background: #121212; color: white; margin: 0; padding: 10px; }
+        .menu { background: #222; padding: 15px; border-bottom: 2px solid #444; display: flex; gap: 5px; flex-wrap: wrap; position: sticky; top: 0; z-index: 100; }
+        input { padding: 8px; font-weight: bold; width: 90px; border-radius: 4px; border: 1px solid #000; }
+        #obs { width: 220px; }
+        button { padding: 10px 15px; cursor: pointer; border: none; border-radius: 4px; font-weight: bold; color: white; }
+        .b-add { background: #27ae60; }
+        .b-del { background: #c0392b; margin-left: 10px; }
+        #lista { display: flex; flex-direction: column-reverse; padding: 15px; gap: 10px; }
+
+        /* Design da Strip igual a foto */
+        .fita { 
+            width: 900px; height: 115px; background: #f2f5a9; color: black; 
+            display: grid; grid-template-columns: 180px 100px 90px 70px 100px 100px 100px 90px 70px;
+            border: 2px solid #000;
+        }
+        .bloco { border-right: 1px solid #888; padding: 4px; display: flex; flex-direction: column; justify-content: space-between; }
+        .callsign { font-size: 28px; font-weight: 900; }
+        .ads { display: flex; justify-content: space-between; font-size: 19px; font-weight: bold; border-bottom: 1.5px solid #666; }
+        .rmk { color: #0033cc; font-weight: bold; font-size: 13px; text-transform: uppercase; margin-top: 2px; }
+        .box { color: #0033cc; font-size: 45px; font-weight: bold; text-align: center; line-height: 100px; }
+        .negrito { font-weight: bold; font-size: 19px; }
+        .peq { font-size: 13px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="menu">
+    <input type="text" id="i1" placeholder="CALLSIGN">
+    <input type="text" id="i2" placeholder="DESTINO">
+    <input type="text" id="i3" placeholder="AERO">
+    <input type="text" id="i4" placeholder="EOBT">
+    <input type="text" id="i5" placeholder="NIVEL">
+    <input type="text" id="i6" placeholder="BOX">
+    <input type="text" id="obs" placeholder="RMK / OBS">
+    <button class="b-add" onclick="adicionar()">PLOTAR</button>
+    <button class="b-del" onclick="document.getElementById('lista').innerHTML=''">LIMPAR</button>
+</div>
+
+<div id="lista"></div>
+
+<script>
+function adicionar() {
+    var c = document.getElementById('i1').value.toUpperCase() || "PRSJK";
+    var d = document.getElementById('i2').value.toUpperCase() || "SBMT";
+    var a = document.getElementById('i3').value.toUpperCase() || "DV20";
+    var e = document.getElementById('i4').value || "2350";
+    var n = document.getElementById('i5').value.toUpperCase() || "N0100";
+    var b = document.getElementById('i6').value || "30";
+    var r = document.getElementById('obs').value.toUpperCase();
+    var s = Math.floor(Math.random() * (6999 - 1200) + 1200);
+
+    var html = '<div class="fita">' +
+        '<div class="bloco"><div class="callsign">'+c+'</div><div><div class="ads"><span>SBSJ</span><span>'+d+'</span></div><div class="rmk">'+r+'</div></div></div>' +
+        '<div class="bloco"><div class="negrito">'+e+'</div><div class="peq">'+a+' L</div><div class="peq">G V X</div></div>' +
+        '<div class="bloco"><div class="peq">VFR</div><div class="negrito">'+s+'</div><div class="negrito">'+n+'</div></div>' +
+        '<div class="bloco"><div class="peq">REA</div></div>' +
+        '<div class="bloco"></div><div class="bloco"></div><div class="bloco"></div>' +
+        '<div class="bloco" style="justify-content:center;align-items:center;"><div class="box">'+b+'</div></div>' +
+        '<div class="bloco"><div style="margin-top:60px;font-weight:bold;text-align:right">rCLR</div></div>' +
+    '</div>';
+
+    document.getElementById('lista').innerHTML += html;
+    document.getElementById('i1').value = "";
+    document.getElementById('obs').value = "";
+    document.getElementById('i1').focus();
+}
+</script>
+
+</body>
+</html>
